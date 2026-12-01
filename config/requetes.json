@@ -1,0 +1,54 @@
+{
+  "_commentaire": "Requetes Europe PMC. Syntaxe : https://europepmc.org/searchsyntax. La fenetre de dates est ajoutee par harvest.py (champ FIRST_PDATE), ne pas la mettre ici. Chaque corpus est moissonne separement pour que le journal de moisson dise quelle requete a ramene quoi.",
+  "corpus": [
+    {
+      "id": "legionella_doticm",
+      "libelle": "Legionella, Dot/Icm effectors",
+      "priorite": 1,
+      "requete": "(\"Legionella\") AND (effector OR \"Dot/Icm\" OR \"type IV secretion\" OR translocat*)"
+    },
+    {
+      "id": "legionella_t2ss",
+      "libelle": "Legionella, T2SS substrates",
+      "priorite": 1,
+      "requete": "(\"Legionella\") AND (\"type II secretion\" OR T2SS OR lspF OR lspG OR secretome)"
+    },
+    {
+      "id": "t4se_autres_organismes",
+      "libelle": "T4SE outside Legionella",
+      "priorite": 2,
+      "requete": "(\"type IV secretion\" OR T4SS OR T4SE OR \"VirB/VirD4\") AND (effector OR substrate) AND (translocat* OR secret*)"
+    },
+    {
+      "id": "t3se",
+      "libelle": "T3SE",
+      "priorite": 3,
+      "requete": "(\"type III secretion\" OR T3SS OR T3SE) AND effector AND (translocat* OR \"host cell\")"
+    },
+    {
+      "id": "t6se",
+      "libelle": "T6SE",
+      "priorite": 3,
+      "requete": "(\"type VI secretion\" OR T6SS OR T6SE) AND effector"
+    },
+    {
+      "id": "t5se_t1se",
+      "libelle": "T1SE / T5SE / autotransporters",
+      "priorite": 3,
+      "requete": "(\"type I secretion\" OR T1SS OR \"type V secretion\" OR T5SS OR autotransporter OR \"two-partner secretion\") AND (effector OR substrate OR secret*)"
+    },
+    {
+      "id": "predicteurs",
+      "libelle": "Effector prediction methods",
+      "priorite": 2,
+      "requete": "(effector) AND (\"secretion system\") AND (\"machine learning\" OR \"deep learning\" OR \"language model\" OR predictor OR \"in silico\" OR benchmark)"
+    }
+  ],
+  "parametres": {
+    "pageSize": 100,
+    "max_par_corpus": 1200,
+    "resultType": "core",
+    "texte_integral_si_libre_acces": true,
+    "max_texte_integral_par_execution": 150
+  }
+}

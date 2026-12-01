@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secreted effectors — literature watch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <strong>Secreted effectors</strong>
+      <span class="brand-sub">literature watch</span>
+    </span>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-vue="essais" class="actif">Assays</button>
+    <button data-vue="effecteurs">Effectors</button>
+    <button data-vue="revendications">Claims</button>
+    <button data-vue="methode">Method</button>
+  </nav>
+
+  <div class="topbar-right">
+    <label class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
+      <input id="recherche" type="search" autocomplete="off"
+             placeholder="Search effector, gene, paper, PMID">
+      <kbd>/</kbd>
+    </label>
+    <button id="bascule-theme" class="icone" type="button" title="Light / dark" aria-label="Light or dark theme"></button>
+    <button id="bouton-aide" class="icone" type="button" title="Help" aria-label="Help">?</button>
+  </div>
+</header>
+
+<div class="barre-filtres" id="barre-filtres">
+  <!-- boutons de filtre + pastilles actives, injectés par app.js -->
+</div>
+
+<div id="popover" class="popover" hidden></div>
+
+<main class="main" id="main">
+
+  <!-- --------------------------------------------------------- Assays -->
+  <section id="vue-essais" class="vue">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>How these effectors were established</h2>
+          <p class="panel-sub">Number of proteins for which each experiment appears
+            in the literature, at sentence level. Bench work first, computational
+            evidence below the rule.</p>
+        </div>
+      </div>
+      <div class="barres" id="barres"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Effector <span class="x">×</span> experiment</h2>
+          <p class="panel-sub">One row per protein, one column per experiment.
+            A <strong>solid</strong> square is evidence reviewed by a human, an
+            <strong>outlined</strong> square is proposed by the rules only. Click
+            any row for the record and the quoted sentences.</p>
+        </div>
+        <div class="segmented" id="tri-matrice" role="group" aria-label="Sort rows"></div>
+      </div>
+      <div class="matrice-enveloppe" id="matrice"></div>
+      <p class="panel-foot" id="matrice-pied"></p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------ Effectors -->
+  <section id="vue-effecteurs" class="vue" hidden>
+    <div class="panel">
+      <div class="panel-head compact">
+        <span id="resume-effecteurs" class="resume"></span>
+        <span class="actions">
+          <button data-export="tsv" type="button">TSV</button>
+          <button data-export="json" type="button">JSON</button>
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table class="grille" id="table-effecteurs">
+          <thead><tr>
+            <th data-tri="id">Identifier</th>
+            <th data-tri="gene">Gene</th>
+            <th data-tri="org">Organism</th>
+            <th data-tri="sys">System</th>
+            <th data-tri="niveau_etabli">Established</th>
+            <th data-tri="niveau_auto">Proposed</th>
+            <th>Experiments</th>
+            <th data-tri="n_rev" class="num">Papers</th>
+            <th data-tri="annee_min" class="num">First seen</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- Claims -->
+  <section id="vue-revendications" class="vue" hidden>
+    <div class="panel">
+      <div class="panel-head compact">
+        <span class="row-controls">
+          <span class="segmented" id="filtre-statut" role="group" aria-label="Review status"></span>
+          <span id="resume-revendications" class="resume"></span>
+        </span>
+        <span class="actions">
+          <button data-export="tsv" type="button">TSV</button>
+          <button data-export="bibtex" type="button">BibTeX</button>
+          <button data-export="json" type="button">JSON</button>
+        </span>
+      </div>
+      <div class="notice" id="notice-a-trier" hidden>
+        <strong>Nothing in this list counts yet.</strong> These matches were
+        proposed by the extraction rules and never reviewed. They feed neither
+        the “Established” column nor any export meant for a paper. To settle
+        them: <code>python3 curate.py</code>, then <code>make site</code>.
+      </div>
+      <div class="table-wrap">
+        <table class="grille" id="table-revendications">
+          <thead><tr>
+            <th data-tri="eff">Effector</th>
+            <th data-tri="niveau">Level</th>
+            <th data-tri="essai">Experiment</th>
+            <th data-tri="titre">Paper</th>
+            <th data-tri="annee" class="num">Year</th>
+            <th data-tri="portee">Scope</th>
+            <th data-tri="statut">Status</th>
+            <th data-tri="conf" class="num">Score</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- Method -->
+  <section id="vue-methode" class="vue" hidden>
+    <article class="panel prose" id="prose-methode"></article>
+  </section>
+
+</main>
+
+<aside class="detail" id="detail" hidden>
+  <div class="detail-head">
+    <span id="detail-titre"></span>
+    <button id="fermer-detail" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="detail-body" id="detail-corps"></div>
+</aside>
+
+<div class="infobulle" id="infobulle" hidden></div>
+
+<dialog id="aide">
+  <h2>How to read this</h2>
+  <h3>Evidence levels</h3>
+  <dl id="aide-niveaux"></dl>
+  <h3>Columns that are easy to misread</h3>
+  <dl>
+    <dt>Established</dt>
+    <dd>The strongest level supported by at least one claim <em>reviewed by a
+      human</em>. Empty until someone has reviewed it.</dd>
+    <dt>Proposed</dt>
+    <dd>The strongest level the extraction rules believe they see. Indicative,
+      never citable.</dd>
+    <dt>Scope</dt>
+    <dd><em>sentence</em>: effector and experiment appear in the same sentence.
+      <em>paper</em>: only in the same paper — a reading lead, not evidence.</dd>
+    <dt>Score</dt>
+    <dd>A rule score that ranks the reading queue. Not a probability.</dd>
+  </dl>
+  <h3>Keyboard</h3>
+  <table class="keys">
+    <tr><td><kbd>/</kbd></td><td>search</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>switch tab</td></tr>
+    <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>next / previous row</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>open the record</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>close</td></tr>
+  </table>
+  <button id="fermer-aide" type="button" class="bouton">Close</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<noscript><p class="notice">This page needs JavaScript to filter and draw. The
+raw data is in <code>site/data.json</code>.</p></noscript>
+</body>
+</html>

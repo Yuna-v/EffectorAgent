@@ -1,0 +1,165 @@
+id_canonique	locus	nom_gene	alias	organisme	systeme_attendu
+lpg0008	lpg0008	ravA	lpg0008|ravA	Legionella pneumophila	T4SS-DotIcm
+lpg0012	lpg0012	cegC1	cegC1|lpg0012	Legionella pneumophila	T4SS-DotIcm
+lpg0030	lpg0030	ravB	lpg0030|ravB	Legionella pneumophila	T4SS-DotIcm
+lpg0032	lpg0032		Lp130b0033|lpg0032|lpp0031	Legionella pneumophila	T2SS
+lpg0038	lpg0038	legA10	ankQ|legA10|lpg0038	Legionella pneumophila	T4SS-DotIcm
+lpg0059	lpg0059	ceg2	ceg2|lpg0059	Legionella pneumophila	T4SS-DotIcm
+lpg0080	lpg0080	ceg3	ceg3|lpg0080	Legionella pneumophila	T4SS-DotIcm
+lpg0081	lpg0081		lpg0081	Legionella pneumophila	T4SS-DotIcm
+lpg0096	lpg0096	ceg4	ceg4|lpg0096	Legionella pneumophila	T4SS-DotIcm
+lpg0126	lpg0126	cegC2	cegC2|lpg0126	Legionella pneumophila	T4SS-DotIcm
+lpg0160	lpg0160	ravD	lpg0160|ravD	Legionella pneumophila	T4SS-DotIcm
+lpg0171	lpg0171	legU1	legU1|lpg0171	Legionella pneumophila	T4SS-DotIcm
+lpg0181	lpg0181	Lart1	Lart1|lpg0181	Legionella pneumophila	T4SS-DotIcm
+lpg0189	lpg0189		Lp130b0300|lpg0189|lpp0250	Legionella pneumophila	T2SS
+lpg0191	lpg0191	ceg5	ceg5|lpg0191	Legionella pneumophila	T4SS-DotIcm
+lpg0195	lpg0195	ravE	lpg0195|ravE	Legionella pneumophila	T4SS-DotIcm
+lpg0196	lpg0196	ravF	lpg0196|ravF	Legionella pneumophila	T4SS-DotIcm
+lpg0210	lpg0210	ravG	lpg0210|ravG	Legionella pneumophila	T4SS-DotIcm
+lpg0227	lpg0227	ceg7	ceg7|lpg0227	Legionella pneumophila	T4SS-DotIcm
+lpg0234	lpg0234	sidE	lpg0234|sidE	Legionella pneumophila	T4SS-DotIcm
+lpg0246	lpg0246	ceg9	ceg9|lpg0246	Legionella pneumophila	T4SS-DotIcm
+lpg0264	lpg0264		Lp130b0376|lpg0264|lpp0335	Legionella pneumophila	T2SS
+lpg0294	lpg0294		lpg0294	Legionella pneumophila	T4SS-DotIcm
+lpg0376	lpg0376	sdhA	lpg0376|sdhA	Legionella pneumophila	T4SS-DotIcm
+lpg0401	lpg0401	ceg11	ceg11|lpg0401	Legionella pneumophila	T4SS-DotIcm
+lpg0422	lpg0422		Lp130b0537|lpg0422|lpp0489	Legionella pneumophila	T2SS
+lpg0436	lpg0436	legA11	ankJ|legA11|lpg0436	Legionella pneumophila	T4SS-DotIcm
+lpg0439	lpg0439	ceg15	ceg15|lpg0439	Legionella pneumophila	T4SS-DotIcm
+lpg0467	lpg0467		Lp130b0581|lpg0467|lpp0532	Legionella pneumophila	T2SS
+lpg0468	lpg0468		Lp130b0582|lpg0468|lpp0533	Legionella pneumophila	T2SS
+lpg0502	lpg0502		Lp130b0621|lpg0502|lpp0565	Legionella pneumophila	T2SS
+lpg0696	lpg0696	lem3	lem3|lpg0696	Legionella pneumophila	T4SS-DotIcm
+lpg0716	lpg0716	LciE	LciE|lpg0716	Legionella pneumophila	T4SS-DotIcm
+lpg0733	lpg0733	ravH	lpg0733|ravH	Legionella pneumophila	T4SS-DotIcm
+lpg0873	lpg0873		Lp130b1017|lpg0873|lpp0936	Legionella pneumophila	T2SS
+lpg0898	lpg0898	ceg18	ceg18|lpg0898	Legionella pneumophila	T4SS-DotIcm
+lpg0940	lpg0940	lidA	lidA|lpg0940	Legionella pneumophila	T4SS-DotIcm
+lpg0944	lpg0944	ravJ	lpg0944|ravJ	Legionella pneumophila	T4SS-DotIcm
+lpg0956	lpg0956		Lp130b1106|lpg0956|lpp1018	Legionella pneumophila	T2SS
+lpg0968	lpg0968	sidK	lpg0968|sidK	Legionella pneumophila	T4SS-DotIcm
+lpg0969	lpg0969	ravK	lpg0969|ravK	Legionella pneumophila	T4SS-DotIcm
+lpg1109	lpg1109	ravM	lpg1109|ravM	Legionella pneumophila	T4SS-DotIcm
+lpg1116	lpg1116		Lp130b1231|lpg1116|lpp1117	Legionella pneumophila	T2SS
+lpg1119	lpg1119		Lp130b1234|lpg1119|lpp1120	Legionella pneumophila	T2SS
+lpg1120	lpg1120	lem6	lem6|lpg1120	Legionella pneumophila	T4SS-DotIcm
+lpg1121	lpg1121	ceg19	ceg19|lpg1121	Legionella pneumophila	T4SS-DotIcm
+lpg1129	lpg1129	ravO	lpg1129|ravO	Legionella pneumophila	T4SS-DotIcm
+lpg1137	lpg1137	ceg20	ceg20|lpg1137	Legionella pneumophila	T4SS-DotIcm
+lpg1144	lpg1144	cegC3	cegC3|lpg1144	Legionella pneumophila	T4SS-DotIcm
+lpg1145	lpg1145	lem7	lem7|lpg1145	Legionella pneumophila	T4SS-DotIcm
+lpg1148	lpg1148	LupA	LupA|lpg1148	Legionella pneumophila	T4SS-DotIcm
+lpg1154	lpg1154	ravQ	lpg1154|ravQ	Legionella pneumophila	T4SS-DotIcm
+lpg1157	lpg1157		Lp130b1283|lpg1157|lpp1159	Legionella pneumophila	T2SS
+lpg1166	lpg1166	ravR	lpg1166|ravR	Legionella pneumophila	T4SS-DotIcm
+lpg1183	lpg1183	ravS	lpg1183|ravS	Legionella pneumophila	T4SS-DotIcm
+lpg1273	lpg1273		lpg1273	Legionella pneumophila	T4SS-DotIcm
+lpg1290	lpg1290	lem8	lem8|lpg1290	Legionella pneumophila	T4SS-DotIcm
+lpg1316	lpg1316	ravT	lpg1316|ravT	Legionella pneumophila	T4SS-DotIcm
+lpg1317	lpg1317	ravW	lpg1317|ravW	Legionella pneumophila	T4SS-DotIcm
+lpg1355	lpg1355	sidG	lpg1355|sidG	Legionella pneumophila	T4SS-DotIcm
+lpg1368	lpg1368	lgt1	lgt1|lpg1368	Legionella pneumophila	T4SS-DotIcm
+lpg1385	lpg1385		Lp130b1470|lpg1385|lpp1340	Legionella pneumophila	T2SS
+lpg1426	lpg1426	vpdC	lpg1426|vpdC	Legionella pneumophila	T4SS-DotIcm
+lpg1455	lpg1455		Lp130b1551|lpg1455|lpp1411	Legionella pneumophila	T2SS
+lpg1488	lpg1488	legC5	legC5|lgt3|lpg1488	Legionella pneumophila	T4SS-DotIcm
+lpg1489	lpg1489	ravX	lpg1489|ravX	Legionella pneumophila	T4SS-DotIcm
+lpg1491	lpg1491	lem9	lem9|lpg1491	Legionella pneumophila	T4SS-DotIcm
+lpg1496	lpg1496	lem10	lem10|lpg1496	Legionella pneumophila	T4SS-DotIcm
+lpg1551	lpg1551	ravY	lpg1551|ravY	Legionella pneumophila	T4SS-DotIcm
+lpg1588	lpg1588	legC6	legC6|lpg1588	Legionella pneumophila	T4SS-DotIcm
+lpg1598	lpg1598	lem11	lem11|lpg1598	Legionella pneumophila	T4SS-DotIcm
+lpg1625	lpg1625	lem12	lem12|lpg1625	Legionella pneumophila	T4SS-DotIcm
+lpg1687	lpg1687	mavA	lpg1687|mavA	Legionella pneumophila	T4SS-DotIcm
+lpg1689	lpg1689		lpg1689	Legionella pneumophila	T4SS-DotIcm
+lpg1717	lpg1717	LecB	LecB|lpg1717	Legionella pneumophila	T4SS-DotIcm
+lpg1718	lpg1718	legAS4	RomA|ankI|legAS4|lpg1718	Legionella pneumophila	T4SS-DotIcm
+lpg1751	lpg1751		lpg1751	Legionella pneumophila	T4SS-DotIcm
+lpg1752	lpg1752	mavB	lpg1752|mavB	Legionella pneumophila	T4SS-DotIcm
+lpg1797	lpg1797	rvfA	lpg1797|rvfA	Legionella pneumophila	T4SS-DotIcm
+lpg1798	lpg1798	mavU	lpg1798|mavU	Legionella pneumophila	T4SS-DotIcm
+lpg1809	lpg1809		Lp130b1921|lpg1809|lpp1772	Legionella pneumophila	T2SS
+lpg1832	lpg1832		Lp130b1945|lpg1832|lpp1795	Legionella pneumophila	T2SS
+lpg1851	lpg1851	lem14	lem14|lpg1851	Legionella pneumophila	T4SS-DotIcm
+lpg1888	lpg1888	LpdA	LpdA|lpg1888	Legionella pneumophila	T4SS-DotIcm
+lpg1890	lpg1890	legLC8	legLC8|lpg1890	Legionella pneumophila	T4SS-DotIcm
+lpg1918	lpg1918		Lp130b2035|lpg1918|lpp1893	Legionella pneumophila	T2SS
+lpg1924	lpg1924	LegK7	LegK7|lpg1924	Legionella pneumophila	T4SS-DotIcm
+lpg1949	lpg1949	lem17	lem17|lpg1949	Legionella pneumophila	T4SS-DotIcm
+lpg1950	lpg1950	ralF	lpg1950|ralF	Legionella pneumophila	T4SS-DotIcm
+lpg1953	lpg1953	legC4	legC4|lpg1953	Legionella pneumophila	T4SS-DotIcm
+lpg1958	lpg1958	legL5	legL5|lpg1958	Legionella pneumophila	T4SS-DotIcm
+lpg1962	lpg1962		Lp130b2097|lpg1962|lpp1946	Legionella pneumophila	T2SS
+lpg1963	lpg1963	lirC	lirC|lpg1963|pieA	Legionella pneumophila	T4SS-DotIcm
+lpg1964	lpg1964	lirD	lirD|lpg1964|pieB	Legionella pneumophila	T4SS-DotIcm
+lpg1965	lpg1965	lirE	lirE|lpg1965|pieC	Legionella pneumophila	T4SS-DotIcm
+lpg1966	lpg1966	lirF	lirF|lpg1966|pieD	Legionella pneumophila	T4SS-DotIcm
+lpg1969	lpg1969	lem18	lem18|lpg1969|pieE	Legionella pneumophila	T4SS-DotIcm
+lpg1972	lpg1972	pieF	lpg1972|pieF	Legionella pneumophila	T4SS-DotIcm
+lpg1978	lpg1978	setA	lpg1978|setA	Legionella pneumophila	T4SS-DotIcm
+lpg2137	lpg2137	legK2	legK2|lpg2137	Legionella pneumophila	T4SS-DotIcm
+lpg2144	lpg2144	legAU13	ankB|ceg27|legAU13|lpg2144	Legionella pneumophila	T4SS-DotIcm
+lpg2147	lpg2147	mavC	lpg2147|mavC	Legionella pneumophila	T4SS-DotIcm
+lpg2148	lpg2148	MvcA	MvcA|lpg2148	Legionella pneumophila	T4SS-DotIcm
+lpg2149	lpg2149		lpg2149	Legionella pneumophila	T4SS-DotIcm
+lpg2160	lpg2160		lpg2160	Legionella pneumophila	T4SS-DotIcm
+lpg2166	lpg2166	lem19	lem19|lpg2166	Legionella pneumophila	T4SS-DotIcm
+lpg2176	lpg2176	legS2	Spl|legS2|lpg2176	Legionella pneumophila	T4SS-DotIcm
+lpg2199	lpg2199	mavD	lpg2199|mavD	Legionella pneumophila	T4SS-DotIcm
+lpg2200	lpg2200	cegC4	cegC4|lpg2200	Legionella pneumophila	T4SS-DotIcm
+lpg2248	lpg2248	lem21	LotA|lem21|lpg2248	Legionella pneumophila	T4SS-DotIcm
+lpg2298	lpg2298	ylfA	legC7|lpg2298|ylfA	Legionella pneumophila	T4SS-DotIcm
+lpg2311	lpg2311	ceg28	RidL|ceg28|lpg2311	Legionella pneumophila	T4SS-DotIcm
+lpg2343	lpg2343		Lp130b2605|lpg2343|lpp2291	Legionella pneumophila	T2SS
+lpg2351	lpg2351	mavF	lpg2351|mavF	Legionella pneumophila	T4SS-DotIcm
+lpg2400	lpg2400	legL7	legL7|lpg2400	Legionella pneumophila	T4SS-DotIcm
+lpg2406	lpg2406	lem23	lem23|lpg2406	Legionella pneumophila	T4SS-DotIcm
+lpg2407	lpg2407		lpg2407	Legionella pneumophila	T4SS-DotIcm
+lpg2409	lpg2409	ceg29	ceg29|lpg2409	Legionella pneumophila	T4SS-DotIcm
+lpg2410	lpg2410	vpdA	lpg2410|vpdA	Legionella pneumophila	T4SS-DotIcm
+lpg2420	lpg2420		lpg2420	Legionella pneumophila	T4SS-DotIcm
+lpg2422	lpg2422	lem25	lem25|lpg2422	Legionella pneumophila	T4SS-DotIcm
+lpg2424	lpg2424	mavG	lpg2424|mavG	Legionella pneumophila	T4SS-DotIcm
+lpg2425	lpg2425	mavH	lpg2425|mavH	Legionella pneumophila	T4SS-DotIcm
+lpg2433	lpg2433	ceg30	ceg30|lpg2433	Legionella pneumophila	T4SS-DotIcm
+lpg2452	lpg2452	legA14	ankF|ceg31|legA14|lpg2452	Legionella pneumophila	T4SS-DotIcm
+lpg2456	lpg2456	legA15	ankD|legA15|lpg2456	Legionella pneumophila	T4SS-DotIcm
+lpg2464	lpg2464	sidM	drrA|lpg2464|sidM	Legionella pneumophila	T4SS-DotIcm
+lpg2498	lpg2498	mavJ	lpg2498|mavJ	Legionella pneumophila	T4SS-DotIcm
+lpg2504	lpg2504	ceg32	ceg32|lpg2504|sidI	Legionella pneumophila	T4SS-DotIcm
+lpg2508	lpg2508	sdjA	lpg2508|sdjA	Legionella pneumophila	T4SS-DotIcm
+lpg2511	lpg2511	sidC	lpg2511|sidC	Legionella pneumophila	T4SS-DotIcm
+lpg2523	lpg2523	lem26	lem26|lpg2523	Legionella pneumophila	T4SS-DotIcm
+lpg2525	lpg2525	mavK	lpg2525|mavK	Legionella pneumophila	T4SS-DotIcm
+lpg2526	lpg2526	mavL	lpg2526|mavL	Legionella pneumophila	T4SS-DotIcm
+lpg2527	lpg2527	lnaB	lnaB|lpg2527	Legionella pneumophila	T4SS-DotIcm
+lpg2529	lpg2529	lem27	lem27|lpg2529	Legionella pneumophila	T4SS-DotIcm
+lpg2541	lpg2541	pelH	lpg2541|pelH	Legionella pneumophila	T4SS-DotIcm
+lpg2552	lpg2552	LecE	LecE|lpg2552	Legionella pneumophila	T4SS-DotIcm
+lpg2577	lpg2577	mavM	lpg2577|mavM	Legionella pneumophila	T4SS-DotIcm
+lpg2584	lpg2584	sidF	lpg2584|sidF	Legionella pneumophila	T4SS-DotIcm
+lpg2591	lpg2591	ceg33	ceg33|lpg2591	Legionella pneumophila	T4SS-DotIcm
+lpg2603	lpg2603	lem28	lem28|lpg2603|sdmB	Legionella pneumophila	T4SS-DotIcm
+lpg2622	lpg2622		Lp130b2952|lpg2622|lpp2675	Legionella pneumophila	T2SS
+lpg2638	lpg2638	mavV	lpg2638|mavV	Legionella pneumophila	T4SS-DotIcm
+lpg2644	lpg2644		Lp130b2977|lpg2644|lpp2697	Legionella pneumophila	T2SS
+lpg2718	lpg2718	wipA	lpg2718|wipA	Legionella pneumophila	T4SS-DotIcm
+lpg2744	lpg2744		lpg2744	Legionella pneumophila	T4SS-DotIcm
+lpg2804	lpg2804	lem29	lem29|lpg2804	Legionella pneumophila	T4SS-DotIcm
+lpg2814	lpg2814		Lp130b3156|lpg2814|lpp2866	Legionella pneumophila	T2SS
+lpg2815	lpg2815	mavN	lpg2815|mavN	Legionella pneumophila	T4SS-DotIcm
+lpg2826	lpg2826	ceg34	ceg34|lpg2826	Legionella pneumophila	T4SS-DotIcm
+lpg2829	lpg2829	sidH	lpg2829|sidH	Legionella pneumophila	T4SS-DotIcm
+lpg2830	lpg2830	legU2	legU2|lpg2830|lubX	Legionella pneumophila	T4SS-DotIcm
+lpg2831	lpg2831	vipD	lpg2831|vipD	Legionella pneumophila	T4SS-DotIcm
+lpg2837	lpg2837		Lp130b3183|lpg2837|lpp2894	Legionella pneumophila	T2SS
+lpg2848	lpg2848		lpg2848|lpp2906	Legionella pneumophila	T2SS
+lpg2862	lpg2862	legC8	legC8|lgt2|lpg2862	Legionella pneumophila	T4SS-DotIcm
+lpg2874	lpg2874		lpg2874	Legionella pneumophila	T4SS-DotIcm
+lpg2879	lpg2879	mavO	lpg2879|mavO	Legionella pneumophila	T4SS-DotIcm
+lpg2952	lpg2952		lpg2952	Legionella pneumophila	T4SS-DotIcm
+lpg2953	lpg2953		lpg2953	Legionella pneumophila	T4SS-DotIcm
+lpg2954	lpg2954		lpg2954	Legionella pneumophila	T4SS-DotIcm
+lpg2975	lpg2975	mavQ	lpg2975|mavQ	Legionella pneumophila	T4SS-DotIcm
+lpg2999	lpg2999		Lp130b3372|lpg2999|lpp3071	Legionella pneumophila	T2SS

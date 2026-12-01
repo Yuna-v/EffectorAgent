@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mise a jour mensuelle sur le Mac, par launchd.
+
+  Pourquoi launchd et pas cron : cron ne rattrape pas une execution manquee
+  pendant que la machine dort, launchd le fait (RunAtLoad + StartCalendarInterval).
+
+  Installation :
+    sed -i '' "s|__CHEMIN_DU_PROJET__|$PWD|g" automatisation/local.effectorlit.veille.plist
+    cp automatisation/local.effectorlit.veille.plist ~/Library/LaunchAgents/
+    # editer le chemin ci-dessous s'il differe
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.effectorlit.veille.plist
+    launchctl kickstart -p gui/$(id -u)/local.effectorlit.veille   # essai immediat
+
+  Verifier :  launchctl print gui/$(id -u)/local.effectorlit.veille | head -20
+  Retirer  :  launchctl bootout gui/$(id -u)/local.effectorlit.veille
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.effectorlit.veille</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>__CHEMIN_DU_PROJET__/automatisation/mise_a_jour.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key><integer>1</integer>
+    <key>Hour</key><integer>9</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__CHEMIN_DU_PROJET__/store/launchd.out</string>
+  <key>StandardErrorPath</key>
+  <string>__CHEMIN_DU_PROJET__/store/launchd.err</string>
+
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>5</integer>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

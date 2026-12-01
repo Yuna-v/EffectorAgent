@@ -1,0 +1,15 @@
+# Cache des textes integraux : ~92 Mo, reconstructible par `make textes`,
+# et c'est une copie locale d'Europe PMC, pas notre donnee.
+store/fulltext/
+
+# Le catalogue enrichi des colonnes du jeu interne. Le depot ne porte que
+# data/effecteurs.tsv, sans elles. Voir seed_effecteurs.py.
+data/effecteurs_interne.tsv
+
+.DS_Store
+__pycache__/
+*.pyc
+
+# Le generateur du catalogue : il nomme des chemins du jeu de donnees interne.
+# Il reste sur le poste, a cote du reste du projet, mais n'est pas publie.
+seed_effecteurs.py

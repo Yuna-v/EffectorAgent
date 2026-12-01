@@ -1,0 +1,51 @@
+{
+  "legionella_doticm": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 0,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"Legionella\") AND (effector OR \"Dot/Icm\" OR \"type IV secretion\" OR translocat*)"
+  },
+  "legionella_t2ss": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 0,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"Legionella\") AND (\"type II secretion\" OR T2SS OR lspF OR lspG OR secretome)"
+  },
+  "predicteurs": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 250,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(effector) AND (\"secretion system\") AND (\"machine learning\" OR \"deep learning\" OR \"language model\" OR predictor OR \"in silico\" OR benchmark)"
+  },
+  "t3se": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 440,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"type III secretion\" OR T3SS OR T3SE) AND effector AND (translocat* OR \"host cell\")"
+  },
+  "t4se_autres_organismes": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 340,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"type IV secretion\" OR T4SS OR T4SE OR \"VirB/VirD4\") AND (effector OR substrate) AND (translocat* OR secret*)"
+  },
+  "t5se_t1se": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 357,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"type I secretion\" OR T1SS OR \"type V secretion\" OR T5SS OR autotransporter OR \"two-partner secretion\") AND (effector OR substrate OR secret*)"
+  },
+  "t6se": {
+    "derniere_borne": null,
+    "derniere_execution": "2026-12-01",
+    "n_nouveaux_derniere_execution": 394,
+    "n_resultats_derniere_execution": 500,
+    "requete": "(\"type VI secretion\" OR T6SS OR T6SE) AND effector"
+  }
+}

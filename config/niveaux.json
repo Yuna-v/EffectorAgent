@@ -1,0 +1,86 @@
+{
+  "_commentaire": "Echelle de preuve. Identique a celle de docs/neurips_jeu_de_donnees_et_litterature.md section 2.2, avec la correspondance ECO (Evidence & Conclusion Ontology) et GO pour que les annotations soient interoperables et citables.",
+  "niveaux": {
+    "T1": {
+      "libelle": "Translocation demonstrated",
+      "mode": "experimental",
+      "critere": "Reporter assay or direct detection inside the host cell, with a control for dependence on the secretion machine.",
+      "eco": "ECO:0000314",
+      "eco_libelle": "direct assay evidence used in manual assertion",
+      "go_equivalent": "IDA",
+      "usage_dataset": "test and training",
+      "couleur": "#0e3d7e",
+      "couleur_sombre": "#cce3fd"
+    },
+    "T2": {
+      "libelle": "Secretion or interaction with the machine",
+      "mode": "experimental",
+      "critere": "Protein detected in culture supernatant, or demonstrated interaction with the machine (IcmSW, chaperone), or mapped C-terminal signal, without demonstrated translocation.",
+      "eco": "ECO:0000269",
+      "eco_libelle": "experimental evidence used in manual assertion",
+      "go_equivalent": "EXP",
+      "usage_dataset": "training only",
+      "couleur": "#1b64be",
+      "couleur_sombre": "#84b9f3"
+    },
+    "T3": {
+      "libelle": "Inferred from orthology",
+      "mode": "orthologie",
+      "critere": "Ortholog of a T1/T2 protein in another strain or species, with no assay of its own.",
+      "eco": "ECO:0000250",
+      "eco_libelle": "sequence similarity evidence used in manual assertion",
+      "go_equivalent": "ISS / ISO",
+      "usage_dataset": "training only, never in the same fold as a homologous T1",
+      "couleur": "#338ced",
+      "couleur_sombre": "#338ced"
+    },
+    "T4": {
+      "libelle": "Prediction, not validated",
+      "mode": "computationnel",
+      "critere": "Output of a tool (machine learning, motif, structure) with no experimental validation.",
+      "eco": "ECO:0000363",
+      "eco_libelle": "computational evidence used in manual assertion",
+      "go_equivalent": "IEA",
+      "usage_dataset": "never a positive; candidate set",
+      "couleur": "#84b9f3",
+      "couleur_sombre": "#1757ac"
+    },
+    "F": {
+      "libelle": "Function or structure (not translocation)",
+      "mode": "experimental",
+      "critere": "Biochemical activity, structure, host target. Informative, but does not demonstrate secretion.",
+      "eco": "ECO:0000269",
+      "eco_libelle": "experimental evidence used in manual assertion",
+      "go_equivalent": "EXP",
+      "usage_dataset": "metadata, not a secretion label",
+      "couleur": "#6b6b75",
+      "couleur_sombre": "#a2a2ac"
+    },
+    "ND": {
+      "libelle": "Not determined",
+      "mode": "inconnu",
+      "critere": "Effector mentioned with no identifiable assay in the accessible text.",
+      "eco": null,
+      "go_equivalent": null,
+      "usage_dataset": "none",
+      "couleur": "#d4d4d8",
+      "couleur_sombre": "#3a3a41"
+    }
+  },
+  "ordre": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "F",
+    "ND"
+  ],
+  "statuts_curation": {
+    "a_trier": "Extracted automatically, never reviewed. Counts towards no published figure.",
+    "validee": "Reviewed by a human, the extraction is correct.",
+    "corrigee": "Reviewed, the level or assay was changed by hand.",
+    "rejetee": "Reviewed, this is a false positive.",
+    "a_lire": "Set aside: the full article must be read to decide."
+  },
+  "_commentaire_couleurs": "Rampe ordinale d'une seule teinte (bleu), fort = fonce en clair et fort = clair en sombre. T1>T2>T3>T4 est un ordre, donc sequentiel et jamais categoriel. F et ND sont hors de cet axe : neutres gris. Pas de teinte supplementaire : au-dela de ~7 classes colorees, les voisines se confondent."
+}

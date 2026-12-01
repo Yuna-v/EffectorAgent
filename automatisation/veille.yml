@@ -1,0 +1,120 @@
+# Mise a jour mensuelle de la veille bibliographique.
+#
+# A COPIER dans .github/workflows/veille.yml du depot EffectorAgent. Il n'est
+# volontairement pas place dans .github/ ici, pour qu'aucune execution ne
+# demarre sans decision explicite.
+#
+# Ce que ce workflow fait, et ce qu'il ne fait pas :
+#   il moissonne, extrait, reconstruit le site et valide la nouveaute dans une
+#   issue. Il ne valide RIEN : aucune revendication ne change de statut sans
+#   passer par curate.py. Une veille qui s'auto-valide produit une base que
+#   personne ne peut citer.
+#
+name: veille bibliographique
+
+on:
+  schedule:
+    # le 1er de chaque mois, 4 h UTC. Europe PMC indexe en continu, mais
+    # l'essentiel des depots arrive en debut de mois.
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      textes:
+        description: "nombre de textes integraux a recuperer"
+        default: "400"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Le cache des textes integraux evite de redemander a Europe PMC chaque
+      # mois des articles deja lus. La cle change a chaque execution pour que
+      # le cache soit reecrit, restore-keys reprend le plus recent.
+      - name: cache des textes integraux
+        uses: actions/cache@v4
+        with:
+          path: store/fulltext
+          key: fulltext-${{ github.run_id }}
+          restore-keys: fulltext-
+
+      - name: moisson
+        run: python3 harvest.py
+
+      - name: textes integraux
+        run: python3 harvest.py --textes --max ${{ github.event.inputs.textes || 400 }}
+
+      - name: extraction
+        run: python3 extract.py
+
+      - name: construction du site
+        run: python3 build_site.py
+
+      - name: compte-rendu
+        id: cr
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, datetime
+          d = json.load(open("site/data.json"))
+          rev = d["revendications"]
+          mois = datetime.date.today().strftime("%Y-%m")
+          neufs = [r for r in rev if str(r.get("nouveau","")).startswith(mois)]
+          a_trier = [r for r in rev if r["statut"] == "a_trier"]
+          forts = [r for r in neufs if r["niveau"] in ("T1","T2") and r["portee"] == "phrase"]
+          print("nouveaux=%d" % len(neufs))
+          print("a_trier=%d" % len(a_trier))
+          print("forts=%d" % len(forts))
+          with open("corps_issue.md", "w") as f:
+              f.write("Moisson du %s.\n\n" % datetime.date.today().isoformat())
+              f.write("- %d revendications issues d'articles moissonnes ce mois-ci\n" % len(neufs))
+              f.write("- dont %d de niveau T1 ou T2 appariees au niveau de la phrase\n" % len(forts))
+              f.write("- %d revendications en attente de relecture au total\n\n" % len(a_trier))
+              if forts:
+                  f.write("## A relire en premier\n\n")
+                  for r in sorted(forts, key=lambda r: -r["conf"])[:40]:
+                      f.write("- **%s** %s (%s %s) — %s — conf. %.2f\n" % (
+                          r["eff"], r["niveau"], r["revue"] or "?", r["annee"] or "?",
+                          (r["titre"] or "")[:110], r["conf"]))
+                  f.write("\n")
+              f.write("Relecture : `make trier` puis `make site`.\n")
+          PY
+
+      - name: commit
+        run: |
+          git config user.name "veille EffectorAgent"
+          git config user.email "noreply@users.noreply.github.com"
+          git add -A store site
+          if git diff --cached --quiet; then
+            echo "rien de neuf, pas de commit"
+          else
+            git commit -m "veille : moisson du $(date +%Y-%m-%d), ${{ steps.cr.outputs.nouveaux }} revendications nouvelles"
+            git push
+          fi
+
+      - name: issue de relecture
+        if: steps.cr.outputs.forts != '0'
+        run: gh issue create --title "Relecture — veille du $(date +%Y-%m)" --body-file corps_issue.md --label veille
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Site consultable en ligne. A retirer si la veille doit rester privee :
+      # le site est de toute facon lisible en local par simple double-clic.
+      - name: publication GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site

@@ -1,0 +1,500 @@
+{
+  "_commentaire": "Lexiques editables a la main. Toute regle d'extraction vit ici, pas dans le code. Les motifs sont des expressions regulieres, insensibles a la casse, appliquees phrase par phrase.",
+  "systemes": {
+    "T4SS-DotIcm": {
+      "libelle": "T4BSS Dot/Icm",
+      "motifs": [
+        "dot/icm",
+        "dot-icm",
+        "\\bdotA\\b",
+        "\\bicmS\\b",
+        "\\bicmW\\b",
+        "\\bdotB\\b",
+        "type IV ?B secretion",
+        "\\bT4BSS\\b",
+        "icm/dot"
+      ]
+    },
+    "T4SS-VirB": {
+      "libelle": "T4ASS VirB/VirD4",
+      "motifs": [
+        "virB/virD4",
+        "\\bvirD4\\b",
+        "type IV ?A secretion",
+        "\\bT4ASS\\b"
+      ]
+    },
+    "T4SS": {
+      "libelle": "T4SS (unspecified)",
+      "motifs": [
+        "type (IV|4) secretion",
+        "\\bT4SS\\b",
+        "\\bT4SEs?\\b"
+      ]
+    },
+    "T1SS": {
+      "libelle": "T1SS",
+      "motifs": [
+        "type (I|1) secretion",
+        "\\bT1SS\\b",
+        "\\bT1SEs?\\b",
+        "\\blssB\\b",
+        "\\blssD\\b"
+      ]
+    },
+    "T2SS": {
+      "libelle": "T2SS (Lsp)",
+      "motifs": [
+        "type (II|2) secretion",
+        "\\bT2SS\\b",
+        "\\bT2SEs?\\b",
+        "\\blspD\\b",
+        "\\blspF\\b",
+        "\\blspG\\b",
+        "\\bpilD\\b",
+        "secretin"
+      ]
+    },
+    "T3SS": {
+      "libelle": "T3SS",
+      "motifs": [
+        "type (III|3) secretion",
+        "\\bT3SS\\b",
+        "\\bT3SEs?\\b",
+        "injectisome",
+        "\\bhrp\\b",
+        "\\bsct[A-Z]\\b"
+      ]
+    },
+    "T5SS": {
+      "libelle": "T5SS (autotransporter)",
+      "motifs": [
+        "type (V|5) secretion",
+        "\\bT5SS\\b",
+        "\\bT5SEs?\\b",
+        "autotransporter",
+        "two-partner secretion",
+        "\\bTpsA\\b",
+        "\\bintimin\\b",
+        "\\binvasin\\b"
+      ]
+    },
+    "T6SS": {
+      "libelle": "T6SS",
+      "motifs": [
+        "type (VI|6) secretion",
+        "\\bT6SS\\b",
+        "\\bT6SEs?\\b",
+        "\\bhcp\\b",
+        "\\bvgrG\\b",
+        "\\btssB\\b"
+      ]
+    },
+    "T7SS": {
+      "libelle": "T7SS (ESX)",
+      "motifs": [
+        "type (VII|7) secretion",
+        "\\bT7SS\\b",
+        "\\bESX-[0-9]\\b",
+        "\\bEsxA\\b"
+      ]
+    },
+    "T9SS": {
+      "libelle": "T9SS",
+      "motifs": [
+        "type (IX|9) secretion",
+        "\\bT9SS\\b",
+        "\\bsprA\\b",
+        "\\bgldK\\b"
+      ]
+    },
+    "Sec-Tat": {
+      "libelle": "Sec / Tat",
+      "motifs": [
+        "sec-dependent",
+        "\\bSecA\\b",
+        "\\bTat (pathway|system)\\b",
+        "twin-arginine"
+      ]
+    }
+  },
+  "essais": {
+    "cyaA": {
+      "libelle": "CyaA (adenylate cyclase) fusion",
+      "niveau": "T1",
+      "motifs": [
+        "\\bcyaA\\b",
+        "adenylate cyclase (fusion|reporter|translocation)",
+        "\\bcAMP (accumulation|levels)\\b.{0,40}translocat"
+      ],
+      "categorie": "paillasse",
+      "abrege": "CyaA",
+      "ordre": 1
+    },
+    "blam": {
+      "libelle": "beta-lactamase fusion (TEM-1/BlaM, CCF2)",
+      "niveau": "T1",
+      "motifs": [
+        "\\bblaM\\b",
+        "\\bTEM-1\\b",
+        "beta-lactamase (fusion|reporter|translocation)",
+        "\\u03b2-lactamase (fusion|reporter)",
+        "\\bCCF2\\b",
+        "\\bCCF4\\b"
+      ],
+      "categorie": "paillasse",
+      "abrege": "BlaM",
+      "ordre": 2
+    },
+    "split_reporteur": {
+      "libelle": "split reporter (split-GFP, split-luciferase, BiFC)",
+      "niveau": "T1",
+      "motifs": [
+        "split-?(GFP|luciferase|NanoLuc|ubiquitin)",
+        "\\bBiFC\\b",
+        "fluorescence complementation",
+        "\\bsplit-?Venus\\b"
+      ],
+      "categorie": "paillasse",
+      "abrege": "Split",
+      "ordre": 3
+    },
+    "gsk": {
+      "libelle": "GSK-3beta tag (phosphorylation)",
+      "niveau": "T1",
+      "motifs": [
+        "\\bGSK(-| )?(3|3beta|3\\u03b2)?( |-)?tag",
+        "GSK-?3\\u03b2? (tag|fusion|phosphorylation)"
+      ],
+      "categorie": "paillasse",
+      "abrege": "GSK tag",
+      "ordre": 4
+    },
+    "flash": {
+      "libelle": "FlAsH / biarsenical tag",
+      "niveau": "T1",
+      "motifs": [
+        "\\bFlAsH\\b",
+        "biarsenical"
+      ],
+      "categorie": "paillasse",
+      "abrege": "FlAsH",
+      "ordre": 5
+    },
+    "immunofluo_hote": {
+      "libelle": "detection in the host cytosol (IF, fractionation, protease protection)",
+      "niveau": "T1",
+      "motifs": [
+        "(delivered|translocated|injected|secreted) into the host (cell )?(cyto(sol|plasm)|cell)",
+        "host cytosol",
+        "protease protection",
+        "digitonin fractionation",
+        "immunofluorescence.{0,60}translocat"
+      ],
+      "categorie": "paillasse",
+      "abrege": "Host IF",
+      "ordre": 6
+    },
+    "mutant_secretion": {
+      "libelle": "dependence on the machine (dotA/icmS/lspF mutant, genetic control)",
+      "niveau": "T1",
+      "motifs": [
+        "\\u0394 ?dot[AB]\\b",
+        "\\bdotA(-|::| )?(mutant|strain)",
+        "icmS(W)?-dependent",
+        "\\u0394 ?icm[STW]\\b",
+        "translocation-deficient",
+        "dot/icm-dependent (translocation|delivery)",
+        "\\u0394 ?lsp[DFG]\\b"
+      ],
+      "categorie": "paillasse",
+      "abrege": "Δdot/icm",
+      "ordre": 7
+    },
+    "proximite": {
+      "libelle": "proximity labelling (APEX2, BioID)",
+      "niveau": "T1",
+      "motifs": [
+        "\\bAPEX2?\\b",
+        "\\bBioID\\b",
+        "proximity (labeling|labelling|biotinylation)"
+      ],
+      "categorie": "paillasse",
+      "abrege": "APEX/BioID",
+      "ordre": 8
+    },
+    "criblage_translocation": {
+      "libelle": "large-scale translocation screen",
+      "niveau": "T1",
+      "haut_debit": true,
+      "motifs": [
+        "genome-?wide (translocation )?screen",
+        "high-?throughput (translocation|secretion) (screen|assay)",
+        "systematic screen.{0,40}translocat",
+        "library of.{0,40}fusions"
+      ],
+      "categorie": "paillasse",
+      "abrege": "Screen",
+      "ordre": 9
+    },
+    "surnageant": {
+      "libelle": "detection in culture supernatant / secretome",
+      "niveau": "T2",
+      "motifs": [
+        "culture supernatant",
+        "\\bsecretome\\b",
+        "secreted (protein|fraction).{0,30}supernatant",
+        "concentrated supernatant",
+        "\\bTCA precipitat"
+      ],
+      "categorie": "paillasse",
+      "abrege": "Supernat.",
+      "ordre": 10
+    },
+    "interaction_machine": {
+      "libelle": "interaction with the secretion machine (IcmSW, DotF, chaperone)",
+      "niveau": "T2",
+      "motifs": [
+        "(co-?immunoprecipitat|pull-?down|two-?hybrid|GST pull).{0,80}(icmS|icmW|dotF|dotM|dotN|chaperone)",
+        "(icmS|icmW|IcmSW).{0,60}(binding|interact|associat)",
+        "binds (to )?IcmSW"
+      ],
+      "categorie": "paillasse",
+      "abrege": "IcmSW",
+      "ordre": 11
+    },
+    "signal_cter": {
+      "libelle": "C-terminal signal mapped by mutagenesis",
+      "niveau": "T2",
+      "motifs": [
+        "C-?terminal (secretion|translocation) signal",
+        "last (20|25|30|35) (amino acids|residues).{0,60}(translocat|secret)",
+        "\\bE-?block\\b",
+        "truncation.{0,40}(abolish|required).{0,40}translocat"
+      ],
+      "categorie": "paillasse",
+      "abrege": "C-term",
+      "ordre": 12
+    },
+    "orthologie": {
+      "libelle": "inference from orthology / sequence similarity",
+      "niveau": "T3",
+      "motifs": [
+        "\\borthologu?e?s? of\\b",
+        "\\bhomologu?e?s? of\\b",
+        "sequence (identity|similarity) (to|with)",
+        "\\bBLAST(P|p)?\\b",
+        "reciprocal best hit",
+        "conserved in (other|all) \\w+ species",
+        "\\bOrthoFinder\\b",
+        "\\bMMseqs2\\b",
+        "\\bCD-HIT\\b"
+      ],
+      "categorie": "calcul",
+      "abrege": "Orthology",
+      "ordre": 14
+    },
+    "prediction_ml": {
+      "libelle": "machine-learning prediction",
+      "niveau": "T4",
+      "motifs": [
+        "machine learning",
+        "deep learning",
+        "\\bSVM\\b",
+        "support vector machine",
+        "random forest",
+        "\\bXGBoost\\b",
+        "neural network",
+        "(protein )?language model",
+        "\\bESM-?2?\\b",
+        "\\bProtT5\\b",
+        "\\bAnkh\\b",
+        "\\bBERT\\b",
+        "classifier",
+        "predictor",
+        "\\bAUROC\\b",
+        "\\bAUPRC\\b"
+      ],
+      "categorie": "calcul",
+      "abrege": "ML",
+      "ordre": 15
+    },
+    "prediction_motif": {
+      "libelle": "motif / profile / structure prediction",
+      "niveau": "T4",
+      "motifs": [
+        "hidden Markov model",
+        "\\bHMMER\\b",
+        "\\bhmmsearch\\b",
+        "\\bPSSM\\b",
+        "\\bPfam\\b .{0,30}(search|scan)",
+        "\\bInterProScan\\b",
+        "\\bAlphaFold\\b",
+        "structural (prediction|model(ling|ing))",
+        "\\bFoldseek\\b",
+        "\\bDALI\\b",
+        "signal peptide prediction",
+        "\\bSignalP\\b"
+      ],
+      "categorie": "calcul",
+      "abrege": "Motif/struct",
+      "ordre": 16
+    },
+    "prediction_generique": {
+      "libelle": "prediction / in silico, method unspecified",
+      "niveau": "T4",
+      "motifs": [
+        "\\bin silico\\b",
+        "bioinformatic(al)?(ly)? (analysis|prediction|screen)",
+        "computational(ly)? (predict|identif|screen)",
+        "\\bpredicted to be\\b",
+        "\\bputative effector",
+        "candidate effector"
+      ],
+      "categorie": "calcul",
+      "abrege": "In silico",
+      "ordre": 17
+    },
+    "fonction_hote": {
+      "libelle": "biochemical activity or host target (function, not translocation)",
+      "niveau": "F",
+      "motifs": [
+        "ubiquitin ligase activity",
+        "\\bphosphoinositide binding\\b",
+        "GTPase activating",
+        "ADP-?ribosyl",
+        "glucosyltransferas",
+        "protein kinase activity",
+        "crystal structure",
+        "\\bco-?crystal\\b",
+        "enzymatic activity",
+        "interacts with (host|human) "
+      ],
+      "categorie": "paillasse",
+      "abrege": "Function",
+      "ordre": 13
+    }
+  },
+  "negation": {
+    "_commentaire": "Si un de ces motifs apparait dans la phrase, la revendication est marquee negative : elle dit que l'effecteur n'est PAS secrete / translocation non detectee. A conserver, c'est un negatif de haute valeur.",
+    "motifs": [
+      "\\bnot (translocated|secreted|delivered|detected)\\b",
+      "\\bno (translocation|secretion)\\b",
+      "failed to (be )?(translocat|secret)",
+      "\\bwas not\\b.{0,30}(translocat|secret)",
+      "\\bdid not\\b.{0,30}(translocat|secret)",
+      "\\bundetectable\\b",
+      "\\babsence of translocation\\b",
+      "\\bnon-?(translocated|secreted)\\b"
+    ]
+  },
+  "attenuation": {
+    "_commentaire": "Marqueurs d'incertitude. Font baisser la confiance, jamais le niveau de preuve : le niveau depend de l'essai, l'attenuation dit si l'auteur l'affirme ou le suppose.",
+    "motifs": [
+      "\\bmay\\b",
+      "\\bmight\\b",
+      "\\bcould\\b",
+      "\\bsuggests?\\b",
+      "\\blikely\\b",
+      "\\bputative(ly)?\\b",
+      "\\bcandidate\\b",
+      "\\bpotential(ly)?\\b",
+      "\\bpresumabl(y|e)\\b",
+      "\\bappears? to\\b",
+      "\\bwe hypothesi[sz]e\\b",
+      "\\bremains? unclear\\b",
+      "\\bpossibl(y|e)\\b"
+    ]
+  },
+  "enonce_rapporte": {
+    "_commentaire": "Motifs indiquant que la phrase rapporte le resultat d'autrui (donc pas une preuve nouvelle). Croise avec la section : Introduction et Discussion sont presumees rapportees.",
+    "motifs": [
+      "\\bpreviously (shown|reported|demonstrated|identified)\\b",
+      "\\bhas been (shown|reported|demonstrated)\\b",
+      "\\bwere? (shown|reported) to\\b",
+      "\\bit is known that\\b",
+      "\\baccording to\\b",
+      "\\[[0-9]{1,3}(,|-| )?[0-9]{0,3}\\]",
+      "\\bet al\\.",
+      "\\(20[0-2][0-9]\\)"
+    ]
+  },
+  "organismes": {
+    "_commentaire": "Sert a renseigner le champ organisme et a filtrer. Le premier motif qui matche gagne.",
+    "Legionella pneumophila": [
+      "legionella pneumophila",
+      "\\bL\\. pneumophila\\b",
+      "\\bLpn\\b"
+    ],
+    "Legionella (other species)": [
+      "legionella (longbeachae|micdadei|dumoffii|oakridgensis|hackeliae|anisa)",
+      "\\bL\\. longbeachae\\b"
+    ],
+    "Coxiella burnetii": [
+      "coxiella",
+      "\\bC\\. burnetii\\b"
+    ],
+    "Rickettsia": [
+      "rickettsia"
+    ],
+    "Salmonella": [
+      "salmonella",
+      "\\bS\\. typhimurium\\b",
+      "\\bS\\. enterica\\b"
+    ],
+    "Pseudomonas": [
+      "pseudomonas",
+      "\\bP\\. aeruginosa\\b",
+      "\\bP\\. syringae\\b"
+    ],
+    "Escherichia coli": [
+      "escherichia coli",
+      "\\bE\\. coli\\b",
+      "\\bEPEC\\b",
+      "\\bEHEC\\b"
+    ],
+    "Xanthomonas": [
+      "xanthomonas"
+    ],
+    "Vibrio": [
+      "vibrio",
+      "\\bV\\. cholerae\\b"
+    ],
+    "Helicobacter pylori": [
+      "helicobacter",
+      "\\bH\\. pylori\\b"
+    ],
+    "Chlamydia": [
+      "chlamydia"
+    ],
+    "Mycobacterium": [
+      "mycobacterium",
+      "\\bM\\. tuberculosis\\b"
+    ],
+    "Agrobacterium": [
+      "agrobacterium"
+    ],
+    "Bartonella": [
+      "bartonella"
+    ],
+    "Francisella": [
+      "francisella"
+    ],
+    "Brucella": [
+      "brucella"
+    ],
+    "Shigella": [
+      "shigella"
+    ],
+    "Yersinia": [
+      "yersinia"
+    ],
+    "Burkholderia": [
+      "burkholderia"
+    ],
+    "Acinetobacter": [
+      "acinetobacter"
+    ]
+  },
+  "_commentaire_essais": "categorie : paillasse = experience au banc, calcul = sortie d'outil. C'est la distinction que la plateforme doit rendre evidente : savoir PAR QUELLE manipulation un effecteur a ete etabli vaut mieux que savoir qu'il l'a ete. ordre : de l'essai de translocation le plus direct au plus indirect, puis les methodes calculatoires."
+}

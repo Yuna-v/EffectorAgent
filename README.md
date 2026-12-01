@@ -1,167 +1,171 @@
-# EffectorAgent — veille bibliographique sur les effecteurs sécrétés
+# EffectorAgent
 
-Recense les articles qui parlent d'effecteurs (Dot/Icm chez *Legionella*, et
-T1SS à T9SS ailleurs) et, pour chaque article, **par quel essai l'effecteur a été
-établi** : translocation démontrée, sécrétion, orthologie, ou simple prédiction.
+A literature watch for **secreted bacterial effectors**, and for the experiment
+that established each one.
 
-Conception et justifications : [`docs/plateforme_litterature_effecteurs.md`](docs/plateforme_litterature_effecteurs.md).
+The platform collects papers that mention effector proteins — Dot/Icm in
+*Legionella*, T1SS to T9SS elsewhere — and records, per paper, **how the protein
+was shown to be an effector**: translocation demonstrated at the bench,
+secretion, inference from orthology, or an unvalidated prediction. The
+distinction between a bench experiment and a computational call is the point of
+the whole thing, so it is a first-class field rather than something to read back
+out of prose.
 
-Python 3 de base, **aucune dépendance**. Tourne sur le Mac, l'IFB et ummisco sans
-environnement à préparer.
+The output is a **static site** that works offline, with no server and no build
+step. The pipeline is plain Python 3 with **no dependencies**, so it runs
+anywhere Python is installed.
 
-**L'interface du site est en anglais** (elle est destinée à être partagée et
-publiée) ; le code, ses commentaires et la documentation restent en français.
+Design notes and the reasoning behind each choice are in
+[`docs/plateforme_litterature_effecteurs.md`](docs/plateforme_litterature_effecteurs.md)
+(in French, as are the code comments; the site interface is in English).
 
 ---
 
-## Démarrer
+## Quick start
 
 ```sh
-make ouvrir          # ouvre site/index.html (double-clic marche aussi)
-make etat            # volumes actuels
+make open            # open site/index.html in a browser
+make status          # current volumes
 ```
 
-Premier remplissage complet, à lancer une fois (le rattrapage des textes
-intégraux prend quelques heures de réseau, en tâche de fond) :
+First full run, once. The full-text backfill takes a few hours of network time:
 
 ```sh
 make initial
 ```
 
-Mise à jour mensuelle, de bout en bout :
+Monthly update, end to end:
 
 ```sh
-make mois            # moisson + textes + extraction + site
-make trier           # relecture au terminal
-make site            # reconstruire après relecture
+make update          # harvest + full texts + extraction + site
+make review          # review the queue in the terminal
+make site            # rebuild after reviewing
+```
+
+French target names (`ouvrir`, `mois`, `trier`, `etat`…) remain available as
+aliases.
+
+---
+
+## Layout
+
+```
+config/     lexique.json      17 assay families, 11 secretion systems, negation,
+                              hedging and reported speech — hand-editable
+            requetes.json     7 Europe PMC corpora
+            niveaux.json      the T1–T4 scale and its ECO / GO mapping
+data/       effecteurs.tsv    the proteins tracked (see Catalogue below)
+store/      articles.jsonl    the harvest, append-only
+            fulltext/         cached JATS XML (not versioned)
+            claims.jsonl      extracted claims
+            decisions.jsonl   human decisions, append-only
+            journal_moisson.jsonl   one line per run and per corpus
+site/       index.html        the site: offline, no server
+annotation/ guide_annotation.md   annotation guide and adjudicated edge cases
+            exporter_lot.py   annotation batches as TSV
+            accord.py         inter-annotator kappa
+automatisation/  veille.yml   GitHub Actions, monthly
+            mise_a_jour.sh    cron
+            *.plist           launchd
 ```
 
 ---
 
-## Comment c'est organisé
+## The principle not to lose sight of
 
-```
-config/     lexique.json      17 familles d'essais, 11 systèmes, négation,
-                              atténuation, énoncé rapporté — éditable à la main
-            requetes.json     7 corpus Europe PMC
-            niveaux.json      l'échelle T1–T4 et sa correspondance ECO / GO
-data/       effecteurs.tsv    164 protéines suivies, colonnes publiques
-                              (seed_effecteurs.py, qui écrit à côté un
-                              effecteurs_interne.tsv ignoré par git)
-store/      articles.jsonl    la moisson, append-only
-            fulltext/         XML JATS en cache
-            claims.jsonl      les revendications extraites
-            decisions.jsonl   les décisions humaines, append-only
-            journal_moisson.jsonl   une ligne par exécution et par corpus
-site/       index.html        le site, hors ligne, sans serveur
-annotation/ guide_annotation.md     le guide, à réviser après le lot zéro
-            exporter_lot.py   lots d'annotation en TSV
-            accord.py         kappa inter-annotateurs
-automatisation/  veille.yml   GitHub Actions, mensuel
-            mise_a_jour.sh    cron IFB / ummisco
-            *.plist           launchd sur le Mac
-```
+**Rules propose, humans decide.** An automatically extracted claim carries the
+status *unreviewed*. It feeds neither the “Established” column of the site nor
+any export meant for a paper. Only `store/decisions.jsonl`, written by
+`curate.py`, counts as evidence.
 
-## Le principe à ne pas perdre de vue
-
-**Les règles proposent, l'humain dispose.** Une revendication extraite
-automatiquement a le statut `à trier` et n'entre ni dans la colonne « preuve
-établie » du site, ni dans un export destiné à un article. Seul
-`store/decisions.jsonl`, écrit par `curate.py`, fait foi.
-
-Corollaire sur la mesure : la file de relecture ordinaire est **biaisée** (on y
-relit ce que les règles trouvaient bon). Pour publier un chiffre de précision, il
-faut le lot aléatoire :
+A consequence for measurement: the ordinary review queue is **biased**, because
+what gets reviewed is what the rules ranked highly. To publish a precision
+figure you need the random batch:
 
 ```sh
-make eval            # 300 revendications tirées au hasard
-make mesure          # précision par niveau, intervalle de Wilson, kappa
+make eval            # 300 claims drawn at random
+make measure         # precision per level, Wilson interval, kappa
 ```
 
-`mesure.py` refuse de donner un chiffre global s'il n'existe aucun lot
-aléatoire. C'est voulu.
+`mesure.py` refuses to report a global figure when no random batch exists. That
+is deliberate.
 
-## Les niveaux de preuve
+---
 
-| | | ECO | Usage dans un jeu de données |
+## Evidence levels
+
+| | | ECO | Use in a dataset |
 |---|---|---|---|
-| **T1** | translocation démontrée (CyaA, BlaM, split-GFP, GSK, ΔdotA…) | ECO:0000314 | test **et** entraînement |
-| **T2** | sécrétion, interaction avec la machine, signal C-terminal | ECO:0000269 | entraînement seulement |
-| **T3** | orthologue d'un T1/T2 | ECO:0000250 | entraînement, jamais dans le même pli qu'un T1 homologue |
-| **T4** | prédiction non validée | ECO:0000363 | jamais un positif ; jeu de candidats |
-| **F** | fonction ou structure, pas la translocation | ECO:0000269 | métadonnée |
-| **ND** | mention sans essai identifiable | — | aucun |
+| **T1** | translocation demonstrated (CyaA, BlaM, split-GFP, GSK, ΔdotA…) | ECO:0000314 | test **and** training |
+| **T2** | secretion, interaction with the machine, C-terminal signal | ECO:0000269 | training only |
+| **T3** | orthologue of a T1/T2 | ECO:0000250 | training, never in the same fold as a homologous T1 |
+| **T4** | unvalidated prediction | ECO:0000363 | never a positive; candidate set |
+| **F** | function or structure, not translocation | ECO:0000269 | metadata |
+| **ND** | mentioned with no identifiable assay | — | none |
 
-## Ce que la chaîne ne sait pas faire
+Each assay in `config/lexique.json` also carries a `categorie` field —
+`paillasse` (bench) or `calcul` (computational) — which is what the site uses to
+separate the two.
 
-- **Les tableaux supplémentaires.** Un criblage qui publie 275 effecteurs dans un
-  `.xlsx` est vu comme une seule revendication sans sujet nommé. Ces tableaux
-  sont à traiter à la main (c'est le cas de Patel 2024 et de Zhu 2011).
-- **Les articles sans texte intégral libre.** Seul le résumé est lu, et les
-  résumés nomment rarement l'essai. `isOpenAccess = Y` ne garantit rien : une
-  partie renvoie 500 ou 503 sur `fullTextXML`, et ces identifiants sont mémorisés
-  dans `store/fulltext_indisponibles.json`.
-- **Les effecteurs hors catalogue.** Jamais reconnus, mais les noms suivant les
-  conventions de nommage sont collectés et listés dans l'onglet « Méthode ». À
-  regarder : c'est là que sont les effecteurs récemment décrits.
-- **Deux protéines de polarité opposée dans une même phrase.** « Unlike SidC,
-  LegA3 was not translocated » produit deux revendications de même polarité, donc
-  une fausse. C'est exactement la limite qui justifierait un modèle entraîné
-  (§3 du document de conception).
+---
 
-## Raccourcis du site
+## Reading the site
 
-Quatre onglets : **Assays** (l'entrée), **Effectors** et **Claims** (les listes
-détaillées), **Method** (provenance, journal de moisson, limites).
+Four tabs: **Assays** (the entry point), **Effectors** and **Claims** (the
+detailed tables), **Method** (provenance, harvest log, limitations).
 
-L'onglet Assays répond à la question « par quelle manipulation ? ». Des barres
-classent les expériences par nombre de **protéines** établies — on compte les
-protéines et non les phrases, sinon une équipe qui répète le même essai dans dix
-articles rendrait l'essai artificiellement fréquent. En dessous, une matrice
-**protéine × expérience** : une ligne par protéine, une colonne par essai,
-paillasse à gauche du filet, calcul à droite. Un carré **plein** = relu par un
-humain, **creux** = proposé par les règles. La couleur donne le niveau. Cliquer
-une colonne filtre dessus, cliquer une ligne ouvre la fiche.
+The Assays tab answers “by which experiment?”. Ranked bars order experiments by
+the number of **proteins** they established — proteins rather than sentences,
+since a group repeating one assay across ten papers does not make that assay
+more common in the repertoire. Below them, a **protein × experiment** matrix:
+one row per protein, one column per assay, bench to the left of the rule and
+computational to the right. A **solid** square is evidence reviewed by a human,
+an **outlined** square is proposed by the rules. Colour gives the level.
+Clicking a column filters on it; clicking a row opens the record.
 
-La distinction paillasse / calcul vient de `config/lexique.json`, champ
-`categorie` de chaque essai.
+Filters are a single row of menus above the content.
 
-Les filtres sont une rangée de menus en haut, pas une colonne permanente.
+`/` search · `1`–`4` switch tab · `j` `k` next / previous row · `Enter` open the
+record · `Esc` close. A light/dark button sits in the bar: **the page is light
+by default** and does not follow the operating system setting.
 
-`/` chercher · `1`–`4` changer d'onglet · `j` `k` ligne suivante / précédente ·
-`Entrée` ouvrir la fiche · `Échap` fermer. Bouton clair/sombre dans la barre :
-**la page est claire par défaut**, le réglage du système n'est pas suivi.
+The URL carries the full state, so any view is shareable:
+`index.html#vue=essais&niveau=T1|T2`, or `index.html#eff=lpg0234` to open one
+protein directly.
 
-L'URL porte l'état complet, donc tout est partageable :
-`index.html#vue=essais&niveau=T1|T2` ou, pour ouvrir directement une fiche,
-`index.html#eff=lpg0234`.
+---
 
-## Ce qui ne sort pas du dépôt
+## What the pipeline cannot do
 
-Ce dépôt est public. **Rien de la recherche non publiée n'y entre** : ni la
-datation des effecteurs, ni les niveaux attribués par le jeu de données interne,
-ni l'appartenance à ses sous-ensembles.
+- **Supplementary tables.** A screen publishing 275 effectors in an `.xlsx` is
+  seen as a single claim with no named subject. Such tables need manual
+  treatment (Patel 2024 and Zhu 2011 are the cases here).
+- **Papers without open full text.** Only the abstract is read, and abstracts
+  rarely name the assay. `isOpenAccess = Y` guarantees nothing: some records
+  return 500 or 503 on `fullTextXML`, and those identifiers are remembered in
+  `store/fulltext_indisponibles.json`.
+- **Effectors outside the catalogue.** Never recognised, but names following the
+  usual conventions are collected and listed under the Method tab. Worth
+  watching: that is where recently described effectors show up.
+- **Two proteins of opposite polarity in one sentence.** “Unlike SidC, LegA3 was
+  not translocated” yields two claims of the same polarity, so one of them is
+  wrong. This is precisely the limitation that would justify a trained model.
 
-`data/effecteurs.tsv` ne porte que des colonnes publiques — identifiant, gène,
-alias, organisme, système attendu. Le catalogue enrichi vit à côté, dans
-`data/effecteurs_interne.tsv`, que git ignore.
+---
 
-Deux garde-fous, à deux étages :
+## Catalogue
 
-| garde-fou | ce qu'il empêche |
-|---|---|
-| `CHAMPS_INTERNES`, générateur du catalogue | d'écrire ces colonnes dans le fichier versionné |
-| `CHAMPS_INTERNES` dans `build_site.py` | qu'elles atteignent `site/data.json` |
+`data/effecteurs.tsv` lists the tracked proteins with public columns only:
+identifier, locus, gene name, aliases, organism, expected secretion system. It
+is **generated outside this repository**, from whatever curated set a given
+project maintains, and committed as a plain table.
 
-Y toucher, c'est décider de publier quelque chose.
+Anything a project does not wish to publish — internal confidence levels,
+dataset membership, phylogenetic annotations — belongs in a sibling file that
+git ignores, never in the versioned catalogue. `build_site.py` enforces the
+boundary a second time through its `CHAMPS_INTERNES` constant: listed fields
+never reach `site/data.json`, which is the file the site actually serves.
 
-Le catalogue est **généré hors dépôt**, par un script qui lit le jeu de données
-interne et n'est pas versionné ici (il nomme des chemins privés). Le dépôt porte
-son résultat public, qui suffit à faire tourner toute la chaîne : personne n'a
-besoin du générateur pour utiliser la plateforme.
-
-Le catalogue est **généré hors dépôt**, par un script qui lit le jeu de données
-interne et n'est pas versionné ici (`seed_effecteurs.py`, ignoré par git, car il
-nomme des chemins privés). Le dépôt porte son résultat public, qui suffit à
-faire tourner toute la chaîne : personne n'a besoin du générateur pour utiliser
-la plateforme.
+To track a different organism or a different secretion system, replace this
+table and adjust `config/requetes.json`. Nothing else in the pipeline is
+specific to any one species.

@@ -9,7 +9,9 @@ PY ?= python3
 ICI := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 .PHONY: aide mois moisson textes extraction site trier eval ouvrir servir \
-        catalogue mesure propre etat
+        catalogue mesure propre etat \
+        help update harvest fulltext extract review measure open serve \
+        clean status
 
 aide:
 	@sed -n '1,10p' $(ICI)Makefile
@@ -38,8 +40,15 @@ extraction:
 site:
 	$(PY) $(ICI)build_site.py
 
+# Le catalogue est produit hors depot : si le generateur n'est pas la, on
+# garde simplement data/effecteurs.tsv tel qu'il est versionne, ce qui suffit
+# a faire tourner toute la chaine.
 catalogue:
-	$(PY) $(ICI)seed_effecteurs.py
+	@if [ -f $(ICI)seed_effecteurs.py ]; then \
+		$(PY) $(ICI)seed_effecteurs.py; \
+	else \
+		echo "pas de generateur de catalogue ici : on garde data/effecteurs.tsv"; \
+	fi
 
 # -- premier remplissage ---------------------------------------------------
 
@@ -71,11 +80,27 @@ servir:
 	cd $(ICI)site && $(PY) -m http.server 8765
 
 etat:
-	@echo "articles      : $$(wc -l < $(ICI)store/articles.jsonl 2>/dev/null || echo 0)"
+	@echo "articles      : $$(cat $(ICI)store/articles.jsonl 2>/dev/null | wc -l)"
 	@echo "textes lus    : $$(ls $(ICI)store/fulltext 2>/dev/null | wc -l)"
-	@echo "revendications: $$(wc -l < $(ICI)store/claims.jsonl 2>/dev/null || echo 0)"
-	@echo "decisions     : $$(wc -l < $(ICI)store/decisions.jsonl 2>/dev/null || echo 0)"
+	@echo "revendications: $$(cat $(ICI)store/claims.jsonl 2>/dev/null | wc -l)"
+	@echo "decisions     : $$(cat $(ICI)store/decisions.jsonl 2>/dev/null | wc -l)"
 
 propre:
 	rm -f $(ICI)store/claims.jsonl $(ICI)store/stats_extraction.json
 	@echo "claims et stats supprimes. articles.jsonl, decisions.jsonl et fulltext/ sont conserves."
+
+# -- noms anglais ----------------------------------------------------------
+# Le README est en anglais ; ces alias evitent de le faire citer des cibles
+# francaises. Les deux jeux de noms marchent.
+
+help:    aide
+update:  mois
+harvest: moisson
+fulltext: textes
+extract: extraction
+review:  trier
+measure: mesure
+open:    ouvrir
+serve:   servir
+clean:   propre
+status:  etat
